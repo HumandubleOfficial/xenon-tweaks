@@ -1,0 +1,4387 @@
+{
+  "groups": [
+    "Fortnite",
+    "Windows",
+    "NVIDIA",
+    "Network",
+    "Debloat",
+    "Deep"
+  ],
+  "presets": [
+    [
+      "Competitive",
+      "Lowest delay with a sharp image and medium view distance."
+    ],
+    [
+      "Max FPS",
+      "Lowest settings everywhere, matched to your graphics card."
+    ],
+    [
+      "Extreme",
+      "Max FPS, plus full debloat, network and deep system tweaks."
+    ]
+  ],
+  "tweaks": [
+    {
+      "about": "Performance swaps in simpler models and lighting. The biggest single FPS gain on most PCs.",
+      "admin": false,
+      "choices": [
+        "Performance",
+        "DirectX 12"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [D3DRHIPreference] PreferredFeatureLevel",
+          [
+            "es31",
+            "sm6"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "render-mode",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Rendering mode",
+      "warning": null
+    },
+    {
+      "about": "A low limit caps FPS and adds delay. Pick a number only if your FPS swings a lot.",
+      "admin": false,
+      "choices": [
+        "Unlimited",
+        "360",
+        "240",
+        "165",
+        "144",
+        "120"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] FrameRateLimit",
+          [
+            "0.000000",
+            "360.000000",
+            "240.000000",
+            "165.000000",
+            "144.000000",
+            "120.000000"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "fps-limit",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Frame rate limit",
+      "warning": null
+    },
+    {
+      "about": "Stops frames queueing up in front of the graphics card. The biggest input delay fix in the game.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] LatencyTweak2",
+          [
+            "2"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bLatencyTweak1",
+          [
+            "True"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "reflex",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "NVIDIA Reflex On + Boost",
+      "warning": null
+    },
+    {
+      "about": "Renders the world at fewer pixels. Large gain when the graphics card is the limit, but blurrier.",
+      "admin": false,
+      "choices": [
+        "100%",
+        "90%",
+        "80%",
+        "67%",
+        "50%"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.ResolutionQuality",
+          [
+            "100.000000",
+            "90.000000",
+            "80.000000",
+            "67.000000",
+            "50.000000"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bUseDynamicResolution",
+          [
+            "False"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "scale",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "3D resolution",
+      "warning": null
+    },
+    {
+      "about": "Fewer pixels, more FPS. Stretched sizes need fullscreen scaling in your GPU control panel.",
+      "admin": false,
+      "choices": [
+        "1920 × 1080 (native)",
+        "1600 × 900",
+        "1280 × 720",
+        "1720 × 1080 stretched",
+        "1440 × 1080 stretched",
+        "1280 × 960 stretched"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] ResolutionSizeX",
+          [
+            "1920",
+            "1600",
+            "1280",
+            "1720",
+            "1440"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] ResolutionSizeY",
+          [
+            "1080",
+            "900",
+            "720",
+            "960"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] LastUserConfirmedResolutionSizeX",
+          [
+            "1920",
+            "1600",
+            "1280",
+            "1720",
+            "1440"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] LastUserConfirmedResolutionSizeY",
+          [
+            "1080",
+            "900",
+            "720",
+            "960"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] DesiredScreenWidth",
+          [
+            "1920",
+            "1600",
+            "1280",
+            "1720",
+            "1440"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] DesiredScreenHeight",
+          [
+            "1080",
+            "900",
+            "720",
+            "960"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] LastUserConfirmedDesiredScreenWidth",
+          [
+            "1920",
+            "1600",
+            "1280",
+            "1720",
+            "1440"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] LastUserConfirmedDesiredScreenHeight",
+          [
+            "1080",
+            "900",
+            "720",
+            "960"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "resolution",
+      "impact": "High",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": false,
+      "title": "Display resolution",
+      "warning": null
+    },
+    {
+      "about": "Heavy on both processor and graphics card. Off also makes players easier to see.",
+      "admin": false,
+      "choices": [
+        "Off",
+        "Medium",
+        "High",
+        "Epic"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.ShadowQuality",
+          [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "shadows",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Shadows",
+      "warning": null
+    },
+    {
+      "about": "Turns off real-time global illumination and reflections. DirectX 12 only.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.GlobalIlluminationQuality",
+          [
+            "0"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.ReflectionQuality",
+          [
+            "0"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] DesiredGlobalIlluminationQuality",
+          [
+            "0"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] DesiredReflectionQuality",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "lumen",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Lumen lighting and reflections off",
+      "warning": null
+    },
+    {
+      "about": "Turns off the heaviest DirectX 12 features.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bUseNanite",
+          [
+            "False"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bRayTracing",
+          [
+            "False"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [RayTracing] r.RayTracing.EnableInGame",
+          [
+            "False"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "nanite",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Nanite geometry and ray tracing off",
+      "warning": null
+    },
+    {
+      "about": "Skips the desktop compositor. Lowest display delay of the three window modes.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] FullscreenMode",
+          [
+            "0"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] LastConfirmedFullscreenMode",
+          [
+            "0"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] PreferredFullscreenMode",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "fullscreen",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Exclusive fullscreen",
+      "warning": null
+    },
+    {
+      "about": "VSync holds finished frames back until the monitor is ready, which adds delay.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bUseVSync",
+          [
+            "False"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "vsync",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "VSync off",
+      "warning": null
+    },
+    {
+      "about": "Explosions, water and storm detail. Low steadies FPS in fights.",
+      "admin": false,
+      "choices": [
+        "Low",
+        "Medium",
+        "High",
+        "Epic"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.EffectsQuality",
+          [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "effects",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Effects",
+      "warning": null
+    },
+    {
+      "about": "Bloom, blur and colour effects.",
+      "admin": false,
+      "choices": [
+        "Low",
+        "Medium",
+        "High",
+        "Epic"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.PostProcessQuality",
+          [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "post",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Post processing",
+      "warning": null
+    },
+    {
+      "about": "How far objects are drawn. Players always show at full range. Mostly a processor cost.",
+      "admin": false,
+      "choices": [
+        "Near",
+        "Medium",
+        "Far",
+        "Epic"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.ViewDistanceQuality",
+          [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "view-distance",
+      "impact": "Medium",
+      "presets": [
+        1,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "View distance",
+      "warning": null
+    },
+    {
+      "about": "Costs graphics memory, not much FPS. Lower it if you have 4 GB or less.",
+      "admin": false,
+      "choices": [
+        "Low",
+        "Medium",
+        "High",
+        "Epic"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.TextureQuality",
+          [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "textures",
+      "impact": "Low",
+      "presets": [
+        1,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Textures",
+      "warning": null
+    },
+    {
+      "about": "Smooths edges at a small FPS cost. Off is sharper but more jagged.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.AntiAliasingQuality",
+          [
+            "0"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] FortAntiAliasingMethod",
+          [
+            "Disabled"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "aa",
+      "impact": "Medium",
+      "presets": [
+        null,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Anti-aliasing off",
+      "warning": null
+    },
+    {
+      "about": "Simplest building and character models in Performance mode. Best on slow processors.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [PerformanceMode] MeshQuality",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "meshes",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Low-detail meshes",
+      "warning": null
+    },
+    {
+      "about": "Removes grass, which also makes loot and players easier to see.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bShowGrass",
+          [
+            "False"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [ScalabilityGroups] sg.FoliageQuality",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "grass",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Grass and foliage low",
+      "warning": null
+    },
+    {
+      "about": "Blur costs FPS and hides targets while you turn.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bMotionBlur",
+          [
+            "False"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "motion-blur",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Motion blur off",
+      "warning": null
+    },
+    {
+      "about": "Generated frames raise the FPS number but add input delay.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bEnableDLSSFrameGeneration",
+          [
+            "False"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "frame-gen",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "DLSS frame generation off",
+      "warning": null
+    },
+    {
+      "about": "Fortnite lowers FPS and quality when you stand still for a while or switch windows. This keeps it at full speed.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bIsEnergySavingEnabledIdle",
+          [
+            "False"
+          ]
+        ],
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bIsEnergySavingEnabledFocusLoss",
+          [
+            "False"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "energy",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Energy saving off",
+      "warning": null
+    },
+    {
+      "about": "The game reads your mouse without acceleration, so the same hand movement always turns you the same amount.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bDisableMouseAcceleration",
+          [
+            "True"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "game-mouse",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Fortnite mouse acceleration off",
+      "warning": null
+    },
+    {
+      "about": "The lobby otherwise runs the graphics card hot for nothing, so a match starts warmer. Matches keep their own limit.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] FrontendFrameRateLimit",
+          [
+            "60"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "lobby-limit",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": false,
+      "title": "Lobby at 60 FPS",
+      "warning": null
+    },
+    {
+      "about": "Lets you see the result in a match.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "GameUserSettings.ini, [/Script/FortniteGame.FortGameUserSettings] bShowFPS",
+          [
+            "True"
+          ]
+        ]
+      ],
+      "group": "Fortnite",
+      "id": "fps-counter",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Show FPS counter",
+      "warning": null
+    },
+    {
+      "about": "Runs your main monitor at its fastest rate for this resolution. Extra FPS stays invisible without it.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Main monitor refresh rate",
+          [
+            "120"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "refresh",
+      "impact": "High",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Highest monitor refresh rate",
+      "warning": null
+    },
+    {
+      "about": "Stops Xbox Game Bar from recording gameplay all the time.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\\AppCaptureEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR\\HistoricalCaptureEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\System\\GameConfigStore\\GameDVR_Enabled",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "capture",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Background recording off",
+      "warning": null
+    },
+    {
+      "about": "Holds back Windows Update and background work while you play.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\GameBar\\AutoGameModeEnabled",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\GameBar\\AllowAutoGameMode",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "game-mode",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Game Mode",
+      "warning": null
+    },
+    {
+      "about": "Keeps the processor at full clocks. Uses more power, so expect shorter battery life on laptops.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Active power plan",
+          [
+            "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "power",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "High performance power plan",
+      "warning": null
+    },
+    {
+      "about": "Windows starts Fortnite with High priority, so background apps interrupt it less.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\FortniteClient-Win64-Shipping.exe\\PerfOptions\\CpuPriorityClass",
+          [
+            "3"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "priority",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "High priority for Fortnite",
+      "warning": null
+    },
+    {
+      "about": "Lets the graphics card manage its own work queue. Usually a small gain. Undo it if you get stutter.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\HwSchMode",
+          [
+            "2"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "hags",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": true,
+      "title": "GPU scheduling (HAGS)",
+      "warning": null
+    },
+    {
+      "about": "Gives windowed and borderless games the same short display path as fullscreen.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences\\DirectXUserGlobalSettings, SwapEffectUpgradeEnable",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "windowed",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Optimizations for windowed games",
+      "warning": null
+    },
+    {
+      "about": "Hand movement maps 1:1 to the cursor. Better aim consistency, no FPS change.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Control Panel\\Mouse\\MouseSpeed",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Control Panel\\Mouse\\MouseThreshold1",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Control Panel\\Mouse\\MouseThreshold2",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "mouse",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Mouse acceleration off",
+      "warning": null
+    },
+    {
+      "about": "Frees a little graphics memory and GPU time.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\EnableTransparency",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "transparency",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Window transparency off",
+      "warning": null
+    },
+    {
+      "about": "Tapping or holding Shift no longer opens Sticky Keys or Filter Keys in the middle of a fight.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Control Panel\\Accessibility\\StickyKeys\\Flags",
+          [
+            "506"
+          ]
+        ],
+        [
+          "HKCU\\Control Panel\\Accessibility\\ToggleKeys\\Flags",
+          [
+            "58"
+          ]
+        ],
+        [
+          "HKCU\\Control Panel\\Accessibility\\Keyboard Response\\Flags",
+          [
+            "122"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "sticky",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": true,
+      "title": "Keyboard shortcut popups off",
+      "warning": null
+    },
+    {
+      "about": "Stops Windows from converting games to HDR on the graphics card.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences\\DirectXUserGlobalSettings, AutoHDREnable",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "auto-hdr",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Auto HDR off",
+      "warning": null
+    },
+    {
+      "about": "The controller button and game launch no longer open Game Bar.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\GameBar\\UseNexusForGameBarEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\GameBar\\ShowStartupPanel",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "game-bar",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Game Bar popups off",
+      "warning": null
+    },
+    {
+      "about": "The web pages inside the Epic and Steam launchers and the Edge updater start with low priority, so they give way to your game.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\EpicWebHelper.exe\\PerfOptions\\CpuPriorityClass",
+          [
+            "5"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\steamwebhelper.exe\\PerfOptions\\CpuPriorityClass",
+          [
+            "5"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\MicrosoftEdgeUpdate.exe\\PerfOptions\\CpuPriorityClass",
+          [
+            "5"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "helpers",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Launcher helpers in the background",
+      "warning": null
+    },
+    {
+      "about": "Windows normally turns everything else down by 80% while a voice call is active, which hides footsteps.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Multimedia\\Audio\\UserDuckingPreference",
+          [
+            "3"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "ducking",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Keep game volume during calls",
+      "warning": null
+    },
+    {
+      "about": "A held key starts repeating after a quarter of a second, at top speed. Makes typing and deleting faster, not games.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Control Panel\\Keyboard\\KeyboardDelay",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Control Panel\\Keyboard\\KeyboardSpeed",
+          [
+            "31"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "key-repeat",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Fastest key repeat",
+      "warning": null
+    },
+    {
+      "about": "Stops messages from sliding in over the game. Applies to all apps until you undo it.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\\ToastEnabled",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Windows",
+      "id": "popups",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Notification popups off",
+      "warning": null
+    },
+    {
+      "about": "Stops the graphics card from dropping its clocks between frames. Uses more power while you play.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x1057EB71",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-power",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Prefer maximum performance",
+      "warning": null
+    },
+    {
+      "about": "Queues at most one frame. Reflex takes over when it is on, so this covers you when it is not.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x007BA09E",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-latency",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Low latency mode",
+      "warning": null
+    },
+    {
+      "about": "Keeps the driver from adding VSync on top of the game's setting.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x00A879CF",
+          [
+            "138504007"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-vsync",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Force VSync off",
+      "warning": null
+    },
+    {
+      "about": "Keeps compiled shaders instead of deleting old ones, which cuts stutter.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x00198FFF",
+          [
+            "1"
+          ]
+        ],
+        [
+          "NVIDIA Fortnite profile, setting 0x00AC8497",
+          [
+            "4294967295"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-cache",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Unlimited shader cache",
+      "warning": null
+    },
+    {
+      "about": "Overrides a limit set for all games in the NVIDIA app, so Fortnite runs uncapped.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x10835002",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-limit",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "No driver FPS limit",
+      "warning": null
+    },
+    {
+      "about": "Keeps the driver from adding ambient occlusion, FXAA, MFAA or image scaling on top of the game.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x00667329",
+          [
+            "0"
+          ]
+        ],
+        [
+          "NVIDIA Fortnite profile, setting 0x1074C972",
+          [
+            "0"
+          ]
+        ],
+        [
+          "NVIDIA Fortnite profile, setting 0x0098C1AC",
+          [
+            "0"
+          ]
+        ],
+        [
+          "NVIDIA Fortnite profile, setting 0x10444444",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-effects",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "No added driver effects",
+      "warning": null
+    },
+    {
+      "about": "Both cap your FPS to keep a laptop quiet or save battery. They stay on for other games.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x10115C8D",
+          [
+            "0"
+          ]
+        ],
+        [
+          "NVIDIA Fortnite profile, setting 0x10115C8C",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-quiet",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Whisper Mode and Battery Boost off",
+      "warning": null
+    },
+    {
+      "about": "Stops the driver from loading its photo mode into the game.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x1075D972",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-ansel",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Ansel photo mode off",
+      "warning": null
+    },
+    {
+      "about": "Slightly simpler texture filtering for a small FPS gain.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x00CE2691",
+          [
+            "20"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-texture",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "High performance texture filtering",
+      "warning": null
+    },
+    {
+      "about": "Takes fewer and simpler texture samples at steep angles.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x00E73211",
+          [
+            "1"
+          ]
+        ],
+        [
+          "NVIDIA Fortnite profile, setting 0x0084CD70",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-aniso",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Texture sample optimization",
+      "warning": null
+    },
+    {
+      "about": "Stops Fortnite from starting at 60 Hz on a faster monitor.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "NVIDIA Fortnite profile, setting 0x0064B541",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "NVIDIA",
+      "id": "nv-refresh",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Always use the highest refresh rate",
+      "warning": null
+    },
+    {
+      "about": "Stops Windows from uploading updates to other PCs, which can cause ping spikes.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\\DODownloadMode",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "update-sharing",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Update sharing off",
+      "warning": null
+    },
+    {
+      "about": "Keeps the wireless card fully awake while plugged in. Matters only if you play on Wi-Fi.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Power plan value 12bbebe6-58d6-4636-95bb-3217ef867c1a",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "wifi",
+      "impact": "Medium",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": false,
+      "title": "Wi-Fi power saving off",
+      "warning": null
+    },
+    {
+      "about": "Keeps the wired network card awake between packets, which can prevent small ping spikes.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "A setting of your network card",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "network",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": true,
+      "title": "Network card power saving off",
+      "warning": null
+    },
+    {
+      "about": "Windows finds your location by scanning for Wi-Fi networks, and each scan can cause a short ping spike on Wi-Fi.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors\\DisableLocation",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-location",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Location off",
+      "warning": "Maps, weather, Find my device and the automatic time zone no longer know where you are."
+    },
+    {
+      "about": "Windows and Store updates may use at most a tenth of your connection. A full line is the most common cause of lag and lost packets at home.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\\DOPercentageMaxBackgroundBandwidth",
+          [
+            "10"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization\\DOPercentageMaxForegroundBandwidth",
+          [
+            "10"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-updates",
+      "impact": "High",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Cap update downloads at 10%",
+      "warning": null
+    },
+    {
+      "about": "Gives the wired network card more room, so a burst of traffic is dropped less often.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "A setting of your network card",
+          [
+            "4096"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-buffers",
+      "impact": "Medium",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Largest network receive buffer",
+      "warning": null
+    },
+    {
+      "about": "Your wireless card picks 5 GHz when your router offers it. The 2.4 GHz band is shared with neighbours and Bluetooth, which causes lost packets.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "A setting of your network card",
+          [
+            "2"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-5ghz",
+      "impact": "Medium",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Prefer 5 GHz Wi-Fi",
+      "warning": null
+    },
+    {
+      "about": "Turns off the wireless card's own power saving, on top of the setting in the Windows power plan.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "A setting of your network card",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-wifi-awake",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Wi-Fi card stays awake",
+      "warning": null
+    },
+    {
+      "about": "Your PC stops asking every device on the network for names it cannot find. Less chatter, and safer on shared networks.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient\\EnableMulticast",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-broadcasts",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Local name broadcasts off",
+      "warning": null
+    },
+    {
+      "about": "Removes a driver that inspects every packet to count traffic per app. Data usage in Settings stops counting.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Ndu\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\DusmSvc\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-usage-meter",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Data usage meter off",
+      "warning": null
+    },
+    {
+      "about": "Stops your PC from searching the network for TVs, printers and other PCs.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\SSDPSRV\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\upnphost\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\FDResPub\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\fdPHost\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\lltdsvc\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-discovery",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Device discovery off",
+      "warning": "Casting to a TV and finding other PCs stop working. Games can no longer open router ports by themselves."
+    },
+    {
+      "about": "The wireless card stops looking around for a better access point, which can cause ping spikes.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "A setting of your network card",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "n-roaming",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Stay on one access point",
+      "warning": "Only for a PC that stays in one place. A laptop you carry around will hold on to a weak signal."
+    },
+    {
+      "about": "Marks game traffic as urgent. Helps on Wi-Fi and with routers that honour the tag, and does nothing elsewhere.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Version",
+          [
+            "1.0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Application Name",
+          [
+            "FortniteClient-Win64-Shipping.exe"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Protocol",
+          [
+            "UDP"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Local Port",
+          [
+            "*"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Local IP",
+          [
+            "*"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Local IP Prefix Length",
+          [
+            "*"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Remote Port",
+          [
+            "*"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Remote IP",
+          [
+            "*"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Remote IP Prefix Length",
+          [
+            "*"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\DSCP Value",
+          [
+            "46"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\QoS\\XenonTweaks Fortnite\\Throttle Rate",
+          [
+            "-1"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\QoS\\Do not use NLA",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "d-qos",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Priority tag for Fortnite packets",
+      "warning": null
+    },
+    {
+      "about": "Removes the packet limit Windows applies while audio or video plays.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\NetworkThrottlingIndex",
+          [
+            "4294967295"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "d-net-throttle",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Network throttling off",
+      "warning": null
+    },
+    {
+      "about": "The wired network card reports each packet at once and ignores pause requests from the router.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "A setting of your network card",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Network",
+      "id": "d-net-irq",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Network card batching off",
+      "warning": "Costs processor time. Skip it when your processor is the bottleneck."
+    },
+    {
+      "about": "Microsoft Store apps stop running while you are not using them.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\\GlobalUserDisabled",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "store-apps",
+      "impact": "Low",
+      "presets": [
+        0,
+        0,
+        0
+      ],
+      "restart": true,
+      "title": "Store apps in the background off",
+      "warning": null
+    },
+    {
+      "about": "Windows gives most services a process of their own on PCs with over 3.5 GB of memory. Grouping them removes dozens of processes. If one service crashes, its group restarts with it.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\SvcHostSplitThresholdInKB",
+          [
+            "34603008"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-svchost",
+      "impact": "High",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Group Windows services together",
+      "warning": null
+    },
+    {
+      "about": "Stops scheduled jobs that scan your apps and send usage data. The compatibility scan alone can load a core for minutes.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Scheduled task \\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Application Experience\\MareBackup",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Application Experience\\PcaPatchDbTask",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Application Experience\\StartupAppTask",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Autochk\\Proxy",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Feedback\\Siuf\\DmClient",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataFlushing",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataReceiver",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataReporting",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Flighting\\FeatureConfig\\GovernedFeatureUsageProcessing",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Maps\\MapsToastTask",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Maps\\MapsUpdateTask",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Device Information\\Device",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Device Information\\Device User",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Sustainability\\SustainabilityTelemetry",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\DiskFootprint\\Diagnostics",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\PerformanceTrace\\ShowFeedbackToast",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-tasks",
+      "impact": "Medium",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Usage tracking tasks off",
+      "warning": null
+    },
+    {
+      "about": "Three always-running services that catalogue your apps and check old programs for compatibility.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\InventorySvc\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\PcaSvc\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\whesvc\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat\\DisableInventory",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat\\AITEnable",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-inventory",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "App inventory services off",
+      "warning": null
+    },
+    {
+      "about": "Store demo, offline maps, fax, phone calls, wallet, card payments, text message routing, media sharing and file link tracking.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RetailDemo\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\MapsBroker\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\PhoneSvc\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WalletService\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\SEMgrSvc\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\SmsRouter\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WMPNetworkSvc\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\TrkWks\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-unused",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Rarely used services off",
+      "warning": null
+    },
+    {
+      "about": "Closes Remote Registry, Windows Remote Management and Remote Assistance. Remote Desktop keeps working.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RemoteRegistry\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RemoteAccess\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinRM\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance\\fAllowToGetHelp",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-remote",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Remote control services off",
+      "warning": null
+    },
+    {
+      "about": "Crashed programs close at once instead of building a report to send to Microsoft.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WerSvc\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\Disabled",
+          [
+            "1"
+          ]
+        ],
+        [
+          "Scheduled task \\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-errors",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Error reports off",
+      "warning": null
+    },
+    {
+      "about": "Windows stops installing suggested apps by itself and showing tips, offers and setup reminders.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\OemPreInstalledAppsEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\PreInstalledAppsEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SilentInstalledAppsEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SoftLandingEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SystemPaneSuggestionsEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\RotatingLockScreenOverlayEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-310093Enabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338388Enabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338389Enabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-338393Enabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-353694Enabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\SubscribedContent-353696Enabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\Start_IrisRecommendations",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\ShowSyncProviderNotifications",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement\\ScoobeSystemSettingEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent\\DisableWindowsConsumerFeatures",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\AllowOnlineTips",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-suggestions",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Ads and suggested apps off",
+      "warning": null
+    },
+    {
+      "about": "No advertising ID, app launch history, activity feed or feedback requests. Diagnostic data drops to the required minimum.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\\Enabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\\TailoredExperiencesWithDiagnosticDataEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\Start_TrackProgs",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\EnableActivityFeed",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\PublishUserActivities",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\UploadUserActivities",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\\AllowTelemetry",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\\DoNotShowFeedbackNotifications",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\\LimitDiagnosticLogCollection",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection\\LimitDumpCollection",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-tracking",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Activity tracking off",
+      "warning": null
+    },
+    {
+      "about": "Searches in Start stay on your PC, so results appear faster and nothing goes to Bing.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer\\DisableSearchBoxSuggestions",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search\\BingSearchEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings\\IsDynamicSearchBoxEnabled",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-search",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Web results in Start off",
+      "warning": null
+    },
+    {
+      "about": "Turns off Copilot, Click to Do, the AI agent in Settings, the AI tools in Paint and Notepad, and the service that hosts them.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WSAIFabricSvc\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot\\TurnOffWindowsCopilot",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\\DisableClickToDo",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\\DisableSettingsAgent",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint\\DisableCocreator",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint\\DisableGenerativeFill",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint\\DisableImageCreator",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\WindowsNotepad\\DisableAIFeatures",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-ai",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Windows AI features off",
+      "warning": null
+    },
+    {
+      "about": "Windows stops learning from what you type and write, and stops sending samples of it.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Input\\TIPC\\Enabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\InputPersonalization\\RestrictImplicitInkCollection",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\InputPersonalization\\RestrictImplicitTextCollection",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore\\HarvestContacts",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-typing",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Typing and contact history off",
+      "warning": null
+    },
+    {
+      "about": "Newer Windows versions keep a hidden File Explorer in memory from the start. The first window opens slightly slower without it.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\ShouldPrelaunchFileExplorer",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-explorer",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "File Explorer preloading off",
+      "warning": null
+    },
+    {
+      "about": "File Explorer stops checking whether a folder holds music, photos or videos. Large folders open faster.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell\\FolderType",
+          [
+            "NotSpecified"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-folders",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Folders open without scanning",
+      "warning": null
+    },
+    {
+      "about": "Plugging in a mouse or headset no longer makes Windows install its maker's app. Drivers still install, and you can add such apps yourself.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata\\PreventDeviceMetadataFromNetwork",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Device Installer\\DisableCoInstallers",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-companions",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "No apps from new devices",
+      "warning": null
+    },
+    {
+      "about": "Menus open without a delay, and windows and the taskbar skip their animations.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Control Panel\\Desktop\\MenuShowDelay",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Control Panel\\Desktop\\WindowMetrics\\MinAnimate",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarAnimations",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-menus",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Instant menus and windows",
+      "warning": null
+    },
+    {
+      "about": "Windows no longer reopens your last apps when you sign in, or signs you in by itself after an update to load them early.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\RestartApps",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\DisableAutomaticRestartSignOn",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-reopen",
+      "impact": "Medium",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Apps stay closed after a restart",
+      "warning": null
+    },
+    {
+      "about": "You go straight to the PIN or password box. The app that shows the picture held 55 MB on the PC this was measured on.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization\\NoLockScreen",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-lock-screen",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "No lock screen picture",
+      "warning": null
+    },
+    {
+      "about": "Apps stop listening for wake words in the background. Voice chat and push to talk are not affected.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy\\LetAppsActivateWithVoice",
+          [
+            "2"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy\\LetAppsActivateWithVoiceAboveLock",
+          [
+            "2"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-voice",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Voice activation off",
+      "warning": null
+    },
+    {
+      "about": "Windows stops offering to continue on this PC what you had open on your phone. It keeps a helper running for that from the start.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CrossDeviceResume\\Configuration\\IsResumeAllowed",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CrossDeviceResume\\Configuration\\IsOneDriveResumeAllowed",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-resume",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Resume from phone off",
+      "warning": null
+    },
+    {
+      "about": "Windows holds startup apps back after you sign in. This lets them load at once, so the PC settles sooner.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\\StartupDelayInMSec",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-start-delay",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "No wait before startup apps",
+      "warning": null
+    },
+    {
+      "about": "Shutting down really ends Windows instead of saving part of it to disk. Clears leaks and driver faults, and boot takes a few seconds longer.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\\HiberbootEnabled",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-fresh-boot",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Clean start on every boot",
+      "warning": null
+    },
+    {
+      "about": "Scheduled Windows Security scans run at low priority and use about 20% of the processor instead of 50%.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Scan\\LowCpuPriority",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Scan\\AvgCPULoadFactor",
+          [
+            "20"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-scans",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Gentler virus scans",
+      "warning": "Protection stays on, but a scheduled scan takes longer to finish."
+    },
+    {
+      "about": "File Explorer opens without collecting recent files, frequent folders and suggestions from OneDrive first.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ShowRecent",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ShowFrequent",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ShowCloudFilesInQuickAccess",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-recent",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Recent files list off",
+      "warning": "File Explorer's start page no longer shows your recent files."
+    },
+    {
+      "about": "Stops the services behind Windows' built-in troubleshooters.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\DPS\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdiServiceHost\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdiSystemHost\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-diagnostics",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Troubleshooting services off",
+      "warning": "Windows can no longer find and repair problems such as a broken network connection by itself."
+    },
+    {
+      "about": "Stops Xbox sign-in, cloud saves and networking. Controllers keep working.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\XblAuthManager\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\XblGameSave\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\XboxNetApiSvc\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-xbox",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Xbox services off",
+      "warning": "Game Pass and any game that signs in to Xbox, such as Minecraft or Forza, will stop working."
+    },
+    {
+      "about": "Stops the print service.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Spooler\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-printing",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Printing off",
+      "warning": "You cannot print, not even to PDF, until you undo this."
+    },
+    {
+      "about": "Stops three Bluetooth services.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\bthserv\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\BTAGService\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\BthAvctpSvc\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-bluetooth",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Bluetooth off",
+      "warning": "Bluetooth headsets, controllers, mice and keyboards stop working until you undo this."
+    },
+    {
+      "about": "Stops programs that the motherboard's firmware puts into Windows at every start, such as Armoury Crate.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\DisableWpbtExecution",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-firmware",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Motherboard app installer off",
+      "warning": "Anti-theft software in some laptops is installed the same way and will stop working."
+    },
+    {
+      "about": "Stops Windows from staying in touch with your phone and other PCs.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System\\EnableCdp",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-cross-device",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Phone and nearby device links off",
+      "warning": "Phone Link, Nearby sharing and continuing work on another device stop working until you undo this."
+    },
+    {
+      "about": "Stops the service that lets other PCs open your shared folders.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-sharing",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "File sharing off",
+      "warning": "Other PCs can no longer reach your shared folders and printers. You can still open theirs."
+    },
+    {
+      "about": "Stops two services that Windows runs in case you connect to a VPN.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RasMan\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\SstpSvc\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-vpn",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Built-in VPN services off",
+      "warning": "VPN connections set up in Windows stop working, and some VPN apps need these services too."
+    },
+    {
+      "about": "Windows stops running its cleanup and disk optimization while the PC is idle.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\Maintenance\\MaintenanceDisabled",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "b-maintenance",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Automatic maintenance off",
+      "warning": "Drives are no longer optimized on schedule. Run Optimize Drives yourself once a month."
+    },
+    {
+      "about": "Keeps Copilot+ PCs from saving and analysing pictures of the screen.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\\DisableAIDataAnalysis",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "d-recall",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Recall snapshots off",
+      "warning": null
+    },
+    {
+      "about": "Stops the service that collects and uploads Windows usage data.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\DiagTrack\\Start",
+          [
+            "4"
+          ]
+        ],
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\dmwappushservice\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "d-telemetry",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Telemetry service off",
+      "warning": null
+    },
+    {
+      "about": "Edge, Chrome and Firefox stop running in the background after you close them. Firefox then updates only while it is open.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\BackgroundModeEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\StartupBoostEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Google\\Chrome\\BackgroundModeEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Mozilla\\Firefox\\BackgroundAppUpdate",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Mozilla\\Firefox\\DisableDefaultBrowserAgent",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "d-browsers",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": false,
+      "title": "Browsers really close",
+      "warning": "Your browsers will say they are managed by your organization until you undo this."
+    },
+    {
+      "about": "Edge pauses tabs you have not looked at for 5 minutes, and Chrome removes them from memory. They reload when you return.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\SleepingTabsEnabled",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\SleepingTabsTimeout",
+          [
+            "300"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Google\\Chrome\\HighEfficiencyModeEnabled",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Google\\Chrome\\MemorySaverModeSavings",
+          [
+            "2"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "d-browser-tabs",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": false,
+      "title": "Browser tabs sleep sooner",
+      "warning": "Your browsers will say they are managed by your organization until you undo this."
+    },
+    {
+      "about": "Edge and Chrome no longer download an AI model of several gigabytes. Edge also drops its sidebar, shopping helper, offers and preloaded new tab page.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\GenAILocalFoundationalModelSettings",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Google\\Chrome\\GenAILocalFoundationalModelSettings",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\HubsSidebarEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\EdgeShoppingAssistantEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\SpotlightExperiencesAndRecommendationsEnabled",
+          [
+            "0"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\NewTabPagePrerenderEnabled",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "d-browser-extras",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": false,
+      "title": "Browser AI and extras off",
+      "warning": "Your browsers will say they are managed by your organization until you undo this."
+    },
+    {
+      "about": "Stops the SysMain service from filling memory with apps you might open.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\SysMain\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "d-sysmain",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "App preloading off",
+      "warning": "Apps and games can load slower, most of all from a hard drive."
+    },
+    {
+      "about": "Stops background file indexing.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WSearch\\Start",
+          [
+            "4"
+          ]
+        ]
+      ],
+      "group": "Debloat",
+      "id": "d-search",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Search indexing off",
+      "warning": "Searching in the Start menu and File Explorer gets slower."
+    },
+    {
+      "about": "Hidden power plan value. Keeps every core ready instead of shutting some down between bursts.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Power plan value 0cc5b647-c1df-4637-891a-dec35c318583",
+          [
+            "100"
+          ]
+        ],
+        [
+          "Power plan value 0cc5b647-c1df-4637-891a-dec35c318584",
+          [
+            "100"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-parking",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Core parking off",
+      "warning": null
+    },
+    {
+      "about": "Hidden power plan values. The processor jumps to its top clock at once and never trades speed for energy.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Power plan value be337238-0d82-4146-a960-4f3749d470c7",
+          [
+            "2"
+          ]
+        ],
+        [
+          "Power plan value 36687f9e-e3a5-4dbf-b1dc-15eb381c6863",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Power plan value 893dee8e-2bef-41e0-89c6-b55d0929964c",
+          [
+            "100"
+          ]
+        ],
+        [
+          "Power plan value 36687f9e-e3a5-4dbf-b1dc-15eb381c6864",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Power plan value 893dee8e-2bef-41e0-89c6-b55d0929964d",
+          [
+            "100"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-boost",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Aggressive processor boost",
+      "warning": null
+    },
+    {
+      "about": "Removes speed caps from the fast power plan and makes fans speed up before the processor slows down. Laptop makers and undervolting guides often set such caps.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Power plan value bc5038f7-23e0-4960-96da-33abaf5935ec",
+          [
+            "100"
+          ]
+        ],
+        [
+          "Power plan value bc5038f7-23e0-4960-96da-33abaf5935ed",
+          [
+            "100"
+          ]
+        ],
+        [
+          "Power plan value 75b0ae3f-bce0-45a7-8c89-c9611c25e100",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Power plan value 75b0ae3f-bce0-45a7-8c89-c9611c25e101",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Power plan value 94d3a615-a899-4ac5-ae2b-e4d8f634367f",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-limits",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Processor speed limits off",
+      "warning": null
+    },
+    {
+      "about": "Stops Windows from putting USB ports to sleep, which can delay or drop mouse and keyboard input.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Power plan value 48e6b7a6-50f5-4782-a5d4-53bb8f07e226",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Power plan value d4e98f31-5ffe-4ce1-be31-1b38b384c009",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-usb",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "USB power saving off",
+      "warning": null
+    },
+    {
+      "about": "Keeps SSDs and hard drives awake, so loading new parts of the map does not wait for one to wake up.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Power plan value 6738e2c4-e8a5-4a42-b16a-e040e769756e",
+          [
+            "0"
+          ]
+        ],
+        [
+          "Power plan value d639518a-e56d-4345-8af2-b9f32fb26109",
+          [
+            "60000"
+          ]
+        ],
+        [
+          "Power plan value d3d55efd-c1ff-424e-9dc3-441be7833010",
+          [
+            "60000"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-drive",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Drive power saving off",
+      "warning": null
+    },
+    {
+      "about": "Keeps the link to the graphics card and SSD at full speed.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Power plan value ee12f906-d277-404b-b6da-e5fa1a576df5",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-pcie",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "PCI Express power saving off",
+      "warning": null
+    },
+    {
+      "about": "The graphics card signals the processor directly and is served first. Most modern drivers already use message interrupts.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "A setting of your graphics card",
+          [
+            "1",
+            "3"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-gpu-irq",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "GPU message interrupts, high priority",
+      "warning": null
+    },
+    {
+      "about": "Reserves 10% of processor time for background work instead of 20%, and puts the Games task in the High category. 10 is the lowest value Windows accepts.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\SystemResponsiveness",
+          [
+            "10"
+          ]
+        ],
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\\Scheduling Category",
+          [
+            "High"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-mmcss",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Multimedia scheduler set for games",
+      "warning": null
+    },
+    {
+      "about": "Spells out the Windows default. Useful when another tweaker changed it, otherwise you will not notice it.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\\Win32PrioritySeparation",
+          [
+            "38"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-quantum",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": false,
+      "title": "Short time slices, foreground first",
+      "warning": null
+    },
+    {
+      "about": "After crashes, Windows quietly runs a game with slower memory handling. This stops that.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\FTH\\Enabled",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-fth",
+      "impact": "Low",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Fault tolerant heap off",
+      "warning": null
+    },
+    {
+      "about": "Windows stops writing a timestamp each time a file is read.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\\NtfsDisableLastAccessUpdate",
+          [
+            "2147483649"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-last-access",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "File access stamps off",
+      "warning": null
+    },
+    {
+      "about": "Windows stops storing a second, DOS-style name such as PROGRA~1 for each new file. Only very old installers need them.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem\\NtfsDisable8dot3NameCreation",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-short-names",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Old short file names off",
+      "warning": null
+    },
+    {
+      "about": "Apps behind your game hear about mouse movement 50 times a second instead of 125. Your game keeps every update. Helps with 1000 Hz mice and faster.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\Control Panel\\Mouse\\RawMouseThrottleDuration",
+          [
+            "20"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-mouse-rate",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Fewer mouse updates for background apps",
+      "warning": null
+    },
+    {
+      "about": "Forces the old exclusive fullscreen path everywhere.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKCU\\System\\GameConfigStore\\GameDVR_FSEBehaviorMode",
+          [
+            "2"
+          ]
+        ],
+        [
+          "HKCU\\System\\GameConfigStore\\GameDVR_HonorUserFSEBehaviorMode",
+          [
+            "1"
+          ]
+        ],
+        [
+          "HKCU\\System\\GameConfigStore\\GameDVR_DXGIHonorFSEWindowsCompatible",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-fse",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": false,
+      "title": "Fullscreen optimizations off for all games",
+      "warning": "Can help or hurt. Benchmark both ways."
+    },
+    {
+      "about": "Windows wakes programs with finer timing while Fortnite runs. Guides disagree on whether it helps.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\\GlobalTimerResolutionRequests",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-timer",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "0.5 ms system timer",
+      "warning": "Uses more power, and only works while Xenon Tweaks stays open."
+    },
+    {
+      "about": "Cores never sleep, so they react without a wake-up delay.",
+      "admin": false,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "Power plan value 5d76a2ca-e8c0-402f-a133-2158492d58ad",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-idle",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": false,
+      "title": "Processor idle states off",
+      "warning": "The processor runs hot all the time and can lose boost clock. Only for desktops with strong cooling."
+    },
+    {
+      "about": "Changes how Windows combines windows on screen. Fixes flicker and stutter on some PCs.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm\\OverlayTestMode",
+          [
+            "5"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-mpo",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Multiplane overlay off",
+      "warning": "Can add delay in windowed games. Use it only if you see flicker or stutter."
+    },
+    {
+      "about": "Removes a virtualization layer. Published tests range from under 1% to about 10% FPS, depending on the processor.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity\\Enabled",
+          [
+            "0"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-memory-integrity",
+      "impact": "Medium",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Memory Integrity off",
+      "warning": "This turns off a Windows protection that stops malicious drivers from taking over your PC. Leave it on if you install mods, cheats or unknown software, or if a tournament requires it."
+    },
+    {
+      "about": "Never moves drivers and kernel code to disk.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\DisablePagingExecutive",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-paging",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        0
+      ],
+      "restart": true,
+      "title": "Keep Windows core in memory",
+      "warning": null
+    },
+    {
+      "about": "An undocumented driver value that stops the card from changing power states.",
+      "admin": true,
+      "choices": [
+        "On"
+      ],
+      "details": [
+        [
+          "A setting of your graphics card",
+          [
+            "1"
+          ]
+        ]
+      ],
+      "group": "Deep",
+      "id": "d-pstate",
+      "impact": "Unproven",
+      "presets": [
+        null,
+        null,
+        null
+      ],
+      "restart": true,
+      "title": "Lock NVIDIA card at full clocks",
+      "warning": "The card stays at full clocks on the desktop too. Expect more heat, noise and power use."
+    }
+  ],
+  "version": "0.1.0"
+}

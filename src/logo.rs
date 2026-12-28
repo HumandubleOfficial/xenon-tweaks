@@ -85,6 +85,7 @@ mod tests {
     fn picture(size: usize, behind: Color32) -> Vec<[f32; 3]> {
         const FINE: usize = 8;
         let ctx = egui::Context::default();
+        theme::install(&ctx, false);
         let side = (size * FINE) as f32;
         let rect = Rect::from_min_size(Pos2::ZERO, vec2(side, side));
         let mut out = ctx.run_ui(egui::RawInput { screen_rect: Some(rect), ..Default::default() }, |ui| {
@@ -95,7 +96,13 @@ mod tests {
             p.rect_filled(rect.shrink(edge), side * 0.22, Color32::from_rgb(0x17, 0x13, 0x15));
             let radius = side * if size < 40 { 0.36 } else { 0.31 };
             let tones = [Color32::from_rgb(0xF2, 0x2B, 0x4C), Color32::from_rgb(0xA8, 0x10, 0x2D)];
-            p.extend(shapes(pos2(side / 2.0, side / 2.0), radius, tones, Color32::WHITE, &Pose::STILL));
+            // Smaller than this, the word would be a smudge.
+            let word = size >= 64;
+            let (radius, up) = if word { (side * 0.25, side * 0.11) } else { (radius, 0.0) };
+            p.extend(shapes(pos2(side / 2.0, side / 2.0 - up), radius, tones, Color32::WHITE, &Pose::STILL));
+            if word {
+                p.text(pos2(side / 2.0, side * 0.79), egui::Align2::CENTER_CENTER, "TWEAKS", theme::figure(side * 0.21), Color32::WHITE);
+            }
         });
         let mut raster = raster::Raster::default();
         raster.update_textures(&mut out.textures_delta);

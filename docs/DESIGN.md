@@ -49,3 +49,11 @@
 - Tweaks for things only Windows 11 has are hidden on Windows 10 (`WINDOWS_11` in `src/tweaks.rs`).
 - On screens too small for 880 by 600 the whole window is drawn smaller.
 - People without admin rights type another account's password, and the elevated copy then runs in that account. It gets the ID of the user who asked, and writes to that user's registry.
+
+## Website
+
+- `site/` is plain HTML, CSS and JavaScript and goes online on every push to `main` that changes it. Its demo only remembers clicks. It changes nothing on the visitor's PC.
+- `site/tweaks.json` comes from the app's catalog for the example PC of the tests. Names that hold IDs of the developer's own cards are replaced, and current values are left out.
+- The page shows no frame rates and no savings, because none have been measured. The picture of the Benchmark page has no recordings for the same reason.
+- The Defender warning stands in `docs/DEFENDER.md`, `README.md`, `site/index.html` and the release notes. Change all four together.
+- Xenon is the company and Xenon Tweaks one of its products, so the logo always carries the word "Tweaks".

@@ -555,7 +555,7 @@ impl App {
 
     fn rail(&mut self, ui: &mut Ui, now: f64) {
         let c = pal();
-        let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 36.0), Sense::hover());
+        let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 40.0), Sense::hover());
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, "Xenon Tweaks"));
         let mut pose = self.pose(ui.ctx(), now);
         if self.motion {
@@ -563,12 +563,14 @@ impl App {
             pose.turn = theme::ease(ui.ctx().animate_bool_with_time(response.id, response.hovered(), 0.45));
         }
         let center = rect.left_center() + vec2(15.0, 0.0);
-        ui.painter().extend(logo::shapes(center, 13.0, [c.accent.lerp_to_gamma(Color32::WHITE, 0.1), c.accent.lerp_to_gamma(Color32::BLACK, 0.3)], c.text, &pose));
+        ui.painter().extend(logo::shapes(center, 14.0, [c.accent.lerp_to_gamma(Color32::WHITE, 0.1), c.accent.lerp_to_gamma(Color32::BLACK, 0.3)], c.text, &pose));
         // The name follows the mark.
         let t = theme::ease(pose.build * 1.8 - 0.8);
-        let at = rect.left_center() + vec2(38.0 - (1.0 - t) * 10.0, 1.0);
-        ui.painter().text(at, Align2::LEFT_CENTER, "Xenon Tweaks", theme::figure(24.0), c.text.gamma_multiply(t));
-        ui.add_space(8.0);
+        let at = rect.left_center() + vec2(40.0 - (1.0 - t) * 10.0, 0.0);
+        ui.painter().text(at + vec2(0.0, 6.0), Align2::LEFT_BOTTOM, "Xenon", theme::figure(24.0), c.text.gamma_multiply(t));
+        // Xenon is the company, so the product's name stands out.
+        ui.painter().text(at + vec2(0.0, 2.0), Align2::LEFT_TOP, "Tweaks", theme::figure(17.0), c.mark.gamma_multiply(t));
+        ui.add_space(4.0);
         let search = egui::Id::unique("search");
         if ui.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::K) || i.consume_key(egui::Modifiers::COMMAND, egui::Key::F)) {
             ui.ctx().memory_mut(|m| m.request_focus(search));
@@ -1647,6 +1649,66 @@ mod tests {
         let h = window("lamp", Page::Home, Config::Ready);
         let pc = h.state().pc.as_ref().unwrap();
         assert!(pc.tweaks.iter().filter(|t| t.in_a_preset()).all(|t| is_lit(t, t.preset(Preset::Extreme))));
+    }
+
+    /// Settings of this PC's own cards have IDs in their names, which must not end up on the website.
+    fn public_name(target: &Target) -> String {
+        let name = target.to_string();
+        match name.to_ascii_lowercase() {
+            n if n.contains("{4d36e972") => "A setting of your network card".into(),
+            n if n.contains(r"\enum\") || n.contains("{4d36e968") => "A setting of your graphics card".into(),
+            _ => name,
+        }
+    }
+
+    /// Writes the data and pictures of the website. Run the other tests of this file first, they draw the pictures:
+    /// `sh test.sh ui`, then `.\build.ps1 test make_site_data '--' --ignored`
+    #[test]
+    #[ignore]
+    fn make_site_data() {
+        let h = window("site", Page::Home, Config::Ready);
+        let pc = h.state().pc.as_ref().unwrap();
+        let tweaks: Vec<_> = pc.tweaks.iter().map(|t| {
+            let mut details: Vec<(String, Vec<String>)> = Vec::new();
+            for (target, val) in t.choices.iter().flat_map(|c| &c.changes) {
+                let (name, val) = (public_name(target), engine::show_value(val));
+                match details.iter_mut().find(|(n, _)| *n == name) {
+                    Some((_, vals)) if vals.contains(&val) => {}
+                    Some((_, vals)) => vals.push(val),
+                    None => details.push((name, vec![val])),
+                }
+            }
+            serde_json::json!({
+                "id": t.id, "group": t.group.name(), "title": t.title, "about": t.about, "impact": format!("{:?}", t.impact),
+                "restart": t.restart, "admin": t.needs_admin(), "warning": t.warning, "choices": t.choices.iter().map(|c| &c.label).collect::<Vec<_>>(),
+                "presets": PRESETS.map(|(p, ..)| t.preset(p)), "details": details,
+            })
+        }).collect();
+        let site = concat!(env!("CARGO_MANIFEST_DIR"), "/site");
+        std::fs::create_dir_all(format!("{site}/img")).unwrap();
+        let data = serde_json::json!({
+            "version": env!("CARGO_PKG_VERSION"),
+            "presets": PRESETS.map(|(_, name, about)| [name, about]),
+            "groups": Group::ALL.map(Group::name),
+            "tweaks": tweaks,
+        });
+        std::fs::write(format!("{site}/tweaks.json"), serde_json::to_string_pretty(&data).unwrap()).unwrap();
+        // The test recordings look like a doubled frame rate, which nobody has measured.
+        let mut h = window("site-benchmark", Page::Benchmark, Config::Ready);
+        h.state_mut().pc.as_mut().unwrap().runs = Runs::default();
+        h.run_steps(5);
+        shot(&mut h, "benchmark-empty");
+        for name in ["benchmark-empty", "running", "removal", "report"] {
+            // The test pictures have a margin of 8 around the window.
+            let shot = image::open(format!("{site}/../target/shots/{name}.png")).unwrap();
+            shot.crop_imm(8, 8, shot.width() - 16, shot.height() - 16).save(format!("{site}/img/{name}.png")).unwrap();
+        }
+    }
+
+    #[test]
+    fn website_shows_this_version() {
+        let data: serde_json::Value = serde_json::from_str(include_str!("../site/tweaks.json")).unwrap();
+        assert_eq!(data["version"], env!("CARGO_PKG_VERSION"), "run make_site_data");
     }
 
     fn font_texture(ctx: &egui::Context) -> egui::TexturesDelta {

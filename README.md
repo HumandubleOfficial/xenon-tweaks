@@ -2,6 +2,8 @@
 
 A small native Windows app, written in Rust, that sets up Fortnite and Windows for the highest FPS and lowest input delay, and strips the bloat that slows the whole PC.
 
+**[Try every tweak in the browser](https://humandubleofficial.github.io/xenon-tweaks/)** without installing anything.
+
 > [!WARNING]
 > **Windows Defender flags this version as malware.** It may block or delete the download.
 >
@@ -81,6 +83,7 @@ Always build through `build.ps1`. It puts the C runtime in the exe, so the app s
 ## Release
 
 1. Raise `version` in `Cargo.toml`, build once so `Cargo.lock` follows, and commit.
-2. Run `.\release.ps1 -Publish`. It needs the GitHub command line tool, signed in once with `gh auth login`.
+2. Refresh the demo data of the website: `sh test.sh ui`, then `.\build.ps1 test make_site_data '--' --ignored`. A test fails if this is forgotten.
+3. Run `.\release.ps1 -Publish`. It needs the GitHub command line tool, signed in once with `gh auth login`.
 
 This builds and signs the exe, writes `latest.json` and uploads both. Every open copy of the app sees the new version at its next start.
