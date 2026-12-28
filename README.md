@@ -2,12 +2,21 @@
 
 A small native Windows app, written in Rust, that sets up Fortnite and Windows for the highest FPS and lowest input delay, and strips the bloat that slows the whole PC.
 
+> [!WARNING]
+> **Windows Defender flags this version as malware.** It may block or delete the download.
+>
+> - On the developer's PC it reported `Trojan:Win32/Bearfoos.B!ml`. Microsoft's online scanner reports `Trojan:Script/Wacatac.C!ml`. Names that end in `!ml` are guesses by machine learning, not matches with known malware.
+> - The developer believes this is a false alarm. The app changes registry settings and services, asks for admin rights and can update itself, which malware does too.
+> - That is not confirmed. The file was sent to Microsoft on 28 December 2026, and their final answer is still pending.
+> - Do not turn Defender off or add an exception to run this. If you are not sure, wait for Microsoft's answer.
+> - The app is not code signed. GitHub built it from the public source code, so you can read the code or build it yourself.
+
 ## Use it
 
 Made for Windows 10 and 11 on Intel and AMD processors, with NVIDIA, AMD or Intel graphics. Windows on ARM is not reliable yet. There is nothing to install.
 
 1. Install Fortnite from the Epic Games Launcher, start it once, then close it.
-2. Download `XenonTweaks.exe` from [Releases](https://github.com/HumandubleOfficial/xenon-tweaks/releases/latest) and put it in a folder of your own, such as Documents.
+2. Download `XenonTweaks.exe` from [Releases](https://github.com/HumandubleOfficial/xenon-tweaks/releases) and put it in a folder of your own, such as Documents.
 3. Run it. The app has no paid code signing certificate, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**, only if you got it from this page.
 4. Pick **Max FPS**, **Extreme** or **Competitive**, and press **Optimize**.
 5. Accept the admin prompt. It covers driver and machine-wide settings.

@@ -1,0 +1,38 @@
+# Publishes the exact file that was sent to Microsoft, as a pre-release. The signature is made on the developer's PC.
+name: Publish analysed build
+on:
+  workflow_dispatch:
+    inputs:
+      version: { required: true, type: string }
+      commit: { required: true, type: string }
+      sha256: { required: true, type: string }
+      signature: { required: true, type: string }
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+          SHA256: ${{ inputs.sha256 }}
+          SIGNATURE: ${{ inputs.signature }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = $env:VERSION
+          gh release download "analysis-$v" --pattern '*.zip'
+          if ($LASTEXITCODE) { throw 'No draft with that version' }
+          7z e -pinfected "XenonTweaks-$v-for-analysis.zip" XenonTweaks.exe
+          if ($LASTEXITCODE) { throw 'Unpacking failed' }
+          if ((Get-FileHash XenonTweaks.exe -Algorithm SHA256).Hash -ne $env:SHA256) { throw 'This is not the file that was signed' }
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$v/XenonTweaks.exe"
+          [ordered]@{ version = $v; url = $url; sha256 = $env:SHA256; signature = $env:SIGNATURE } | ConvertTo-Json | Set-Content latest.json
+          $notes = (Get-Content docs/DEFENDER.md -Raw) + "`nSHA-256 of XenonTweaks.exe: ``$env:SHA256```n"
+          Set-Content notes.md $notes
+          gh release create "v$v" XenonTweaks.exe latest.json --prerelease --target $env:COMMIT --title "Xenon Tweaks $v (flagged by Defender, under review)" --notes-file notes.md
+          if ($LASTEXITCODE) { throw 'Publishing failed' }
