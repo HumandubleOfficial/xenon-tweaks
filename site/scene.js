@@ -242,7 +242,7 @@
     canvas.width = Math.round(width * sharpness);
     canvas.height = Math.round(height * sharpness);
     view.aspect = height / width;
-    const wide = width > 800;
+    const wide = innerWidth > 1000;
     view.zoom = wide ? Math.min(2.95, (width / height) * 1.5) : Math.min(1.25, (width / height) * 2);
     view.x = wide ? Math.min(0.46, 0.3 + width / 9000) : 0;
     view.y = wide ? 0 : 1 - 350 / height;

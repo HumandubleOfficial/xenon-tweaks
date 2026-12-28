@@ -77,7 +77,7 @@ html { --blade-a: color-mix(in srgb, var(--accent) 90%, #fff); --blade-b: color-
 .hero :focus-visible { outline-color: var(--on-slab); }
 
 main > section:not(.hero) { padding: 56px 0 0; }
-@media (min-width: 801px) {
+@media (min-width: 1001px) {
   .has-scene { display: grid; align-items: center; min-height: min(100svh - 68px, 760px); }
 }
 
@@ -193,7 +193,6 @@ footer a { margin-right: 20px; display: inline-block; }
 @media (max-width: 800px) {
   .big-mark { opacity: .55; right: -260px; }
   .hero .wrap { padding: 48px 0; }
-  .has-scene .wrap { padding-top: 340px; }
   .stack { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
   .plates { width: 210px; height: 210px; margin: 110px auto 80px; }
   .plate { gap: 5px; padding: 12px; transform: translateZ(calc((var(--n) - 2.5) * (6px + var(--open) * 30px))); }
@@ -214,3 +213,11 @@ footer a { margin-right: 20px; display: inline-block; }
 [data-motion="still"] { scroll-behavior: auto; }
 [data-motion="still"] *, [data-motion="still"] *::before, [data-motion="still"] *::after { animation: none !important; transition: none !important; }
 [data-motion="still"] .wave { display: none; }
+
+/* The 3D logo stands above the text until there is room beside it. */
+@media (max-width: 1000px) {
+  .has-scene .wrap { padding: 340px 0 72px; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .has-scene p { max-width: 46%; }
+}
