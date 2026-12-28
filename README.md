@@ -4,7 +4,7 @@ A small native Windows app, written in Rust, that sets up Fortnite and Windows f
 
 ## Use it
 
-Works on 64-bit Windows 10 and 11, with NVIDIA, AMD and Intel graphics. There is nothing to install.
+Made for Windows 10 and 11 on Intel and AMD processors, with NVIDIA, AMD or Intel graphics. Windows on ARM is not reliable yet. There is nothing to install.
 
 1. Install Fortnite from the Epic Games Launcher, start it once, then close it.
 2. Download `XenonTweaks.exe` from [Releases](https://github.com/HumandubleOfficial/xenon-tweaks/releases/latest) and put it in a folder of your own, such as Documents.
