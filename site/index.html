@@ -8,6 +8,8 @@
 <meta name="description" content="A small Windows app that sets up Fortnite and Windows for high FPS and low input delay. Try every tweak in the browser first.">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script>
+<script src="scene.js" defer></script>
 <script src="demo.js" defer></script>
 </head>
 <body>
@@ -36,6 +38,7 @@
 <main>
   <section class="hero" id="hero">
     <svg class="big-mark" aria-hidden="true"><use href="#mark"/></svg>
+    <canvas id="scene" aria-hidden="true"></canvas>
     <div class="wrap">
       <h1>See every change before you make it</h1>
       <p>Xenon Tweaks is a small, free Windows app that sets up Fortnite and Windows for high FPS and low input delay. Each tweak shows exactly which settings it touches, and you can undo it.</p>
@@ -43,7 +46,9 @@
         <a class="button solid" href="#demo">Try it here</a>
         <a class="button" href="https://github.com/HumandubleOfficial/xenon-tweaks/releases">Get it on GitHub</a>
       </p>
+      <p class="note">Windows Defender currently flags the download as malware. <a href="#defender">Read this first</a></p>
     </div>
+    <button class="pause" id="pause" type="button" hidden>Pause animations</button>
   </section>
 
   <section class="wrap warning" aria-labelledby="defender">
@@ -51,6 +56,12 @@
     <p>It may block or delete the download. Defender reported <code>Trojan:Win32/Bearfoos.B!ml</code>, and Microsoft's online scanner reports <code>Trojan:Script/Wacatac.C!ml</code>. Names that end in <code>!ml</code> are guesses by machine learning, not matches with known malware.</p>
     <p>The developer believes this is a false alarm, but <strong>that is not confirmed</strong>. The file was sent to Microsoft on 28 December 2026, and their final answer is still pending.</p>
     <p>Do not turn Defender off or add an exception to run it. If you are not sure, wait for Microsoft's answer. The demo below is only a web page and is not affected.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="layers">
+    <h2 id="layers">Six layers, down to the registry</h2>
+    <p class="lead">Each square is one tweak, and brighter squares have more impact. Pick a layer to look through it in the demo.</p>
+    <div class="stack" id="stack"></div>
   </section>
 
   <section class="wrap" id="demo" aria-labelledby="demo-title">
@@ -66,19 +77,19 @@
     <p class="lead">These parts read your PC, so the demo leaves them out. The pictures show example data, not results.</p>
     <div class="shots">
       <figure>
-        <img src="img/benchmark-empty.png" width="1124" height="764" loading="lazy" alt="Benchmark page with buttons to record before and after optimizing">
+        <div class="tilt"><img src="img/benchmark-empty.png" width="1124" height="764" loading="lazy" alt="Benchmark page with buttons to record before and after optimizing"></div>
         <figcaption><b>Benchmark</b> Record a match before and after, and compare average FPS and the slowest 1%.</figcaption>
       </figure>
       <figure>
-        <img src="img/running.png" width="1124" height="764" loading="lazy" alt="Running apps page with memory per app and a list of apps that start with Windows">
+        <div class="tilt"><img src="img/running.png" width="1124" height="764" loading="lazy" alt="Running apps page with memory per app and a list of apps that start with Windows"></div>
         <figcaption><b>Running apps</b> See what uses your memory and what starts with Windows, and turn it off.</figcaption>
       </figure>
       <figure>
-        <img src="img/report.png" width="1124" height="764" loading="lazy" alt="Network page with a connection test to the router and to Fortnite">
+        <div class="tilt"><img src="img/report.png" width="1124" height="764" loading="lazy" alt="Network page with a connection test to the router and to Fortnite"></div>
         <figcaption><b>Connection test</b> Find out whether packets get lost at home or after your router.</figcaption>
       </figure>
       <figure>
-        <img src="img/removal.png" width="1124" height="764" loading="lazy" alt="Debloat page asking for a second click before it removes apps">
+        <div class="tilt"><img src="img/removal.png" width="1124" height="764" loading="lazy" alt="Debloat page asking for a second click before it removes apps"></div>
         <figcaption><b>App removal</b> Remove preinstalled apps, including Edge. This is the one thing the app cannot undo.</figcaption>
       </figure>
     </div>
@@ -114,7 +125,7 @@
     <a href="https://github.com/HumandubleOfficial/xenon-tweaks/blob/main/docs/COMPARISON.md">Compared to other tweakers</a>
     <a href="https://github.com/HumandubleOfficial/xenon-tweaks/issues">Report a problem</a>
   </p>
-  <p>This page uses no cookies and no tracking. Xenon Tweaks is not connected to Epic Games, Microsoft or NVIDIA.</p>
+  <p>This page uses no cookies and no tracking. If you pause or play the animations, your browser remembers it. Xenon Tweaks is not connected to Epic Games, Microsoft or NVIDIA.</p>
 </footer>
 </body>
 </html>

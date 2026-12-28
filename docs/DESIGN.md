@@ -57,3 +57,5 @@
 - The page shows no frame rates and no savings, because none have been measured. The picture of the Benchmark page has no recordings for the same reason.
 - The Defender warning stands in `docs/DEFENDER.md`, `README.md`, `site/index.html` and the release notes. Change all four together.
 - Xenon is the company and Xenon Tweaks one of its products, so the logo always carries the word "Tweaks".
+- The 3D logo (`site/scene.js`) is plain WebGL with the outline of `src/logo.rs`. It draws only while it is on screen, lowers its resolution on slow PCs, and falls back to the flat logo without WebGL.
+- The site keeps still when the system asks for less motion. Tweakers often turn Windows animations off, so a button starts them anyway.

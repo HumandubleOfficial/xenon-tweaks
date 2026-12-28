@@ -130,6 +130,11 @@ function start(data) {
     const go = el('button', {
       class: 'solid', type: 'button',
       onclick: () => {
+        const slab = body.querySelector('.slab');
+        const wave = el('span', { class: 'wave', 'aria-hidden': 'true', onanimationend: () => wave.remove() });
+        wave.style.left = `${go.offsetLeft + go.offsetWidth / 2}px`;
+        wave.style.top = `${go.offsetTop + go.offsetHeight / 2}px`;
+        slab.append(wave);
         const todo = missing(preset, data.tweaks);
         todo.forEach((t) => on.set(t.id, t.presets[preset]));
         changed(todo.length ? `Turned on ${plural(todo.length)}.` : 'Everything in this preset is on already.');
@@ -202,9 +207,10 @@ function start(data) {
   }
 
   const search = el('input', { type: 'search', placeholder: 'Search tweaks', 'aria-label': 'Search tweaks', oninput: () => show() });
+  const open = (name) => { page = name; search.value = ''; show(); };
   const pages = ['Home', ...data.groups, 'Restore'].map((name) => {
     const number = el('span');
-    const button = el('button', { type: 'button', onclick: () => { page = name; search.value = ''; show(); } }, LABEL[name] || name, number);
+    const button = el('button', { type: 'button', onclick: () => open(name) }, LABEL[name] || name, number);
     return { name, number, button };
   });
 
@@ -250,6 +256,7 @@ function start(data) {
       el('div', { class: 'looks', role: 'group', 'aria-label': 'Colours' }, ...looks.map((l) => l.button))),
     view);
   show();
+  document.dispatchEvent(new CustomEvent('demo-ready', { detail: { data, open } }));
 }
 
 fetch('tweaks.json')
