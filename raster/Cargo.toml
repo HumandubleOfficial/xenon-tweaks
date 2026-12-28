@@ -1,0 +1,8 @@
+[package]
+name = "raster"
+version = "0.1.0"
+edition = "2024"
+description = "Draws egui output on the processor"
+
+[dependencies]
+egui = { version = "0.38", default-features = false }

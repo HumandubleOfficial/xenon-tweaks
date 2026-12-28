@@ -1,0 +1,33 @@
+# Runs the tests and opens the app on the Windows versions GitHub offers. Server 2022 stands in for Windows 10.
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc
+      - run: ./build.ps1 test --workspace --target x86_64-pc-windows-msvc
+      - run: ./build.ps1 build --release --target x86_64-pc-windows-msvc
+      - name: Open the app
+        shell: pwsh
+        run: |
+          $app = Start-Process target/x86_64-pc-windows-msvc/release/XenonTweaks.exe -PassThru
+          foreach ($i in 1..40) { Start-Sleep -Milliseconds 500; $app.Refresh(); if ($app.HasExited -or $app.MainWindowHandle -ne 0) { break } }
+          if ($app.HasExited) { throw "The app quit with code $($app.ExitCode)" }
+          if ($app.MainWindowHandle -eq 0) { throw 'No window after 20 seconds' }
+          Start-Sleep 5
+          $null = $app.CloseMainWindow()
+          if (-not $app.WaitForExit(10000)) { throw 'The app did not close' }
+          "Opened and closed on $([Environment]::OSVersion.Version)"
